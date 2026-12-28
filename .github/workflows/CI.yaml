@@ -42,19 +42,23 @@ jobs:
           python-version: '3.13' 
 
       - name: Install dependencies
-        run: pip install -r requirements.txt
+        run: |
+          pip install -r requirements.txt
+          pip install pytest && pip install pylint
         working-directory: ./backend
 
       - name: run testing
         run: pip install pytest && pip install pylint
         working-directory: ./backend
-
-      - name: run testing
-        run: pytest test_appy.py --maxfail=2 
-        env:
-          LOG_DIR: ${{ runner.temp }}/app-logs
-        working-directory: ./backend
         
       - name: Run pylint 
         run: pylint **/*.py
+        working-directory: ./backend
+
+      - name: Run tests
+        run: |
+          ls -la
+          pytest -v --maxfail=2
+        env:
+          LOG_DIR: ${{ runner.temp }}/app-logs
         working-directory: ./backend
