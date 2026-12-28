@@ -31,28 +31,28 @@ jobs:
         run: npm test
         working-directory: ./frontend
     
-    backend-CI:
-      runs-on: ubuntu-latest
-      steps:
-        - uses: actions/checkout@v7
-          name: checkout code 
+  backend-ci:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        name: checkout code 
 
-        - uses: actions/setup-python@v7
-          with:
-            python-version: '3.13' 
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.13' 
 
-        - name: Install dependencies
-          run: pip install -r requirements.txt
-          working-directory: ./backend
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+        working-directory: ./backend
 
-        - name: run testing
-          run: pytest
-          working-directory: ./backend
+      - name: run testing
+        run: pytest
+        working-directory: ./backend
 
-        - name: pylint
-          run: pip install pylint
-          working-directory: ./backend
+      - name: pylint
+        run: pip install pylint
+        working-directory: ./backend
         
-        - name: Run pylint 
-          run: pylint **/*.py
-          working-directory: ./backend
+      - name: Run pylint 
+        run: pylint **/*.py
+        working-directory: ./backend
