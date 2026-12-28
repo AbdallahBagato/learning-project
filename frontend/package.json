@@ -1,0 +1,13 @@
+{
+  "name": "devops-lab-frontend",
+  "version": "1.0.0",
+  "description": "Presentation tier for the DevOps teaching project.",
+  "private": true,
+  "scripts": {
+    "build": "node build.mjs",
+    "lint": "node --check src/main.js"
+  },
+  "devDependencies": {
+    "esbuild": "0.23.1"
+  }
+}

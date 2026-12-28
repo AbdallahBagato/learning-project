@@ -1,0 +1,58 @@
+name: CI Workflow Run on Push and Pull Request
+run-name: it trigger by ${{ github.event_name }} and Run by ${{ github.actor }}
+on: 
+  push:
+    branches:
+      - developers
+      - main
+  pull_request:
+    branches:
+      - main
+    ignore:
+      - paths:
+          - '/docs/**'
+jobs:
+  frontend-testing:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v3
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v3
+        with:
+          node-version: '27'
+
+      - name: Install dependencies
+        run: npm install
+        working-directory: ./frontend
+
+      - name: Run tests
+        run: npm test
+        working-directory: ./frontend
+    
+    backend-CI:
+      runs-on: ubuntu-latest
+      steps:
+        - uses: actions/checkout@v7
+          name: checkout code 
+
+        - uses: actions/setup-python@v7
+          with:
+            python-version: '3.13' 
+
+        - name: Install dependencies
+          run: pip install -r requirements.txt
+          working-directory: ./backend
+
+        - name: run testing
+          run: pytest
+          working-directory: ./backend
+
+        - name: pylint
+          run: pip install pylint
+          working-directory: ./backend
+        
+        - name: Run pylint 
+          run: pylint **/*.py
+          working-directory: ./backend
