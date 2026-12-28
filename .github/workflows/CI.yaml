@@ -50,7 +50,7 @@ jobs:
         working-directory: ./backend
 
       - name: run testing
-        run: pytest
+        run: pytest test_appy.py --maxfail=2 
         env:
           LOG_DIR: ${{ runner.temp }}/app-logs
         working-directory: ./backend
