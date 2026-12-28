@@ -21,7 +21,7 @@ jobs:
       - name: Set up Node.js
         uses: actions/setup-node@v3
         with:
-          node-version: '27'
+          node-version: '23'
 
       - name: Install dependencies
         run: npm install
@@ -46,11 +46,11 @@ jobs:
         working-directory: ./backend
 
       - name: run testing
-        run: pytest
+        run: pip install pytest && pip install pylint
         working-directory: ./backend
 
-      - name: pylint
-        run: pip install pylint
+      - name: run testing
+        run: pytest
         working-directory: ./backend
         
       - name: Run pylint 
