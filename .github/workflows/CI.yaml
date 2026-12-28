@@ -52,7 +52,7 @@ jobs:
       - name: run testing
         run: pytest
         env:
-          LOG_DIR: $${{ runner.temp }}/app-logs
+          LOG_DIR: ${{ runner.temp }}/app-logs
         working-directory: ./backend
         
       - name: Run pylint 
