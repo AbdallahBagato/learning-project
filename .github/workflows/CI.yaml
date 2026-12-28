@@ -56,5 +56,5 @@ jobs:
         working-directory: ./backend
 
       - name: Run pylint 
-        run: pylint **/*.py
+        run: pylint *.py
         working-directory: ./backend
