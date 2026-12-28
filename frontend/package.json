@@ -5,9 +5,11 @@
   "private": true,
   "scripts": {
     "build": "node build.mjs",
-    "lint": "node --check src/main.js"
+    "lint": "node --check src/main.js",
+    "test": "node --test"
   },
   "devDependencies": {
-    "esbuild": "0.23.1"
+    "esbuild": "0.23.1",
+    "jsdom": "25.0.1"
   }
 }
