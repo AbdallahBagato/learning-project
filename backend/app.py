@@ -33,13 +33,13 @@ APP_PORT = int(os.getenv("APP_PORT", "8000"))
 
 # --- Logging: stdout + rotating file --------------------------------------
 os.makedirs(LOG_DIR, exist_ok=True)
-log_format = "%(asctime)s %(levelname)s [%(name)s] %(message)s"
-logging.basicConfig(level=logging.INFO, format=log_format)
+LOG_FORMAT = "%(asctime)s %(levelname)s [%(name)s] %(message)s"
+logging.basicConfig(level=logging.INFO, format=LOG_FORMAT)
 logger = logging.getLogger("visitor-api")
 file_handler = RotatingFileHandler(
     os.path.join(LOG_DIR, "app.log"), maxBytes=1_000_000, backupCount=3
 )
-file_handler.setFormatter(logging.Formatter(log_format))
+file_handler.setFormatter(logging.Formatter(LOG_FORMAT))
 logger.addHandler(file_handler)
 
 app = Flask(__name__)

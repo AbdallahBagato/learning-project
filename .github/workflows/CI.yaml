@@ -1,60 +1,65 @@
-name: CI Workflow Run on Push and Pull Request
-run-name: it trigger by ${{ github.event_name }} and Run by ${{ github.actor }}
+name: CI workflow
+run-name: trigger by ${{ github.event_name }} event by ${{ github.actor }}
 on: 
-  push:
-    branches:
-      - developers
-      - main
   pull_request:
     branches:
       - main
-    ignore:
-      - paths:
-          - '/docs/**'
+  push:
+    branches:
+      - develop
 jobs:
-  frontend-testing:
+  ci-frontend:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout code
-        uses: actions/checkout@v3
-
-      - name: Set up Node.js
-        uses: actions/setup-node@v3
+      - uses: actions/checkout@v7
+        name: clone the Repository 
+      
+      - uses: actions/setup-node@v7
         with:
-          node-version: '23'
+          node-version: '20'
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
 
       - name: Install dependencies
-        run: npm install
+        run: npm ci
+        working-directory: ./frontend
+
+      - name: Run linting
+        run: npm run lint
         working-directory: ./frontend
 
       - name: Run tests
         run: npm test
         working-directory: ./frontend
-    
-  backend-ci:
+  ci-backend:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
-        name: checkout code 
+        name: clone the Repository 
 
       - uses: actions/setup-python@v7
         with:
           python-version: '3.13' 
 
-      - name: Install dependencies
-        run: |
-          pip install -r requirements.txt
-          pip install pytest && pip install pylint
-        working-directory: ./backend
-        
-      - name: Run tests
-        run: |
-          ls -la
-          pytest -v --maxfail=2
-        env:
-          LOG_DIR: ${{ runner.temp }}/app-logs
+      - name: Install Requirments 
+        run: pip install -r requirements.txt && pip install pylint && pip install pytest
         working-directory: ./backend
 
-      - name: Run pylint 
-        run: pylint *.py
+      - name: Run Linting
         working-directory: ./backend
+        run: pylint .
+
+      - name: Run Testing
+        working-directory: ./backend
+        run: pytest .
+        env:
+          LOG_DIR: ${{ runner.temp }}/app
+    
+
+      
+
+
+
+
+ 
+
