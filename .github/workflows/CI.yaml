@@ -31,3 +31,33 @@ jobs:
       - name: Run tests
         run: npm test
         working-directory: ./frontend
+  ci-backend:
+    runs-on: ubuntu:latest
+    steps:
+      - uses: actions/checkout@v7
+        name: clone the Repository 
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.13' 
+
+      - name: Install Requirments 
+        run: pip install -r requirements.txt && pip install pylint && pip install pytest
+        working-directory: ./backend
+
+      - name: Run Linting
+        working-directory: ./backend
+        run: pylint .
+
+      - name: Run Testing
+        working-directory: ./backend
+        run: pytest .
+    
+
+      
+
+
+
+
+ 
+
